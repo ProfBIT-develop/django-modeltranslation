@@ -1,24 +1,37 @@
 name: Release
+
 on:
   push:
     tags:
-      - v*
-env:
-  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - "v*"
+
+permissions:
+  contents: read
+
 jobs:
-  Release:
+  release:
+    if: ${{ !github.event.deleted }}
     runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/checkout@v2
-      - name: Set up Python
-        uses: actions/setup-python@v2
+      - uses: actions/checkout@v7
         with:
-          python-version: "3.10"
-      - name: Build artifacts
-        run: |
-          pip install -q wheel
-          python setup.py sdist bdist_wheel
-      - name: Create release
-        uses: softprops/action-gh-release@v1
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-python@v7
         with:
-          files: dist/*
+          python-version: "3.12"
+
+      - name: Install build tools
+        run: pip install build twine
+
+      - name: Build package
+        run: python -m build
+            
+      - name: Publish to GitLab
+        env:
+          TWINE_USERNAME: ${{ secrets.TWINE_USERNAME }}
+          TWINE_PASSWORD: ${{ secrets.TWINE_PASSWORD }}
+          TWINE_REPOSITORY_URL: ${{ secrets.TWINE_REPOSITORY_URL }}
+        run: python -m twine upload dist/*
