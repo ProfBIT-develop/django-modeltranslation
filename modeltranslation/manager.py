@@ -4,6 +4,7 @@ django-linguo by Zach Mathew
 
 https://github.com/zmathew/django-linguo
 """
+
 import itertools
 from functools import reduce
 
@@ -525,9 +526,7 @@ class MultilingualQuerySet(QuerySet):
         clone._iterable_class = (
             FallbackNamedValuesListIterable
             if named
-            else FallbackFlatValuesListIterable
-            if flat
-            else FallbackValuesListIterable
+            else FallbackFlatValuesListIterable if flat else FallbackValuesListIterable
         )
         return clone
 

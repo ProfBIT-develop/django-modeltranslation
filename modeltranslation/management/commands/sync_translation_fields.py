@@ -8,6 +8,7 @@ You will need to execute this command in two cases:
 
 Credits: Heavily inspired by django-transmeta's sync_transmeta_db command.
 """
+
 from django import VERSION
 from django.core.management.base import BaseCommand
 from django.core.management.color import no_style
